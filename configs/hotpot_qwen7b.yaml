@@ -1,0 +1,13 @@
+# Report Tables 4.2 / 4.3: MAIN-RAG reliability with Qwen2.5-7B-Instruct (4-bit) on 200 HotpotQA questions.
+run_name: hotpot_qwen7b
+seed: 42
+llm:
+  backend: hf
+  model: Qwen/Qwen2.5-7B-Instruct
+  quantize: 4bit
+scoring:
+  alpha: 0.5
+evaluation:
+  hotpot_path: data/hotpot_dev_distractor_v1.json
+  n_questions: 200
+  n_distractors: 12

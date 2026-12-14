@@ -1,0 +1,45 @@
+# ChronoRAG default config. Override any key on the command line:
+#   chronorag timeqa --config configs/default.yaml llm.backend=hf llm.model=Qwen/Qwen2.5-7B-Instruct
+run_name: chronorag_default
+seed: 42
+log_level: INFO
+
+llm:
+  backend: mock            # mock | hf
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  device: auto             # auto | cuda | mps | cpu
+  quantize: 4bit           # 4bit (bitsandbytes, CUDA only) | null for fp16/fp32
+  temperature: 0.0
+  max_tokens: 48
+
+scoring:
+  alpha: 0.5
+  threshold_statistic: median_mad   # mean_std (MAIN-RAG) | median_mad (ChronoRAG)
+  min_keep: 1
+  max_keep: 20
+
+temporal:
+  half_life_years: 1.0
+  time_grid_resolution: 50
+  evidence_floor: 2.0
+
+agents:
+  max_doc_chars: 1600
+  abstain_phrase: Unanswerable
+  judge_use_draft: true
+
+abstention:
+  enabled: true
+  conformal_coverage: 0.85
+  default_qhat: 0.60
+  unresolved_entropy: 0.60
+
+evaluation:
+  hotpot_path: data/hotpot_dev_distractor_v1.json
+  timeqa_path: data/timeqa/dev.easy.json
+  n_questions: 200
+  n_distractors: 12
+  alphas: [0.0, 0.25, 0.5, 0.75, 1.0]
+  top_k: 5
+  output_dir: runs
+  n_bootstrap: 1000

@@ -1,0 +1,8 @@
+__pycache__/
+*.egg-info/
+.venv/
+runs/
+.pytest_cache/
+data/*.json
+data/timeqa/*.json
+!data/timeqa/dev.easy.sample.jsonl

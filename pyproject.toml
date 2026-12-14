@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronorag"
+version = "0.2.0"
+description = "ChronoRAG: evaluating adaptive judge thresholds in multi-agent filtering RAG, with timeline posteriors and conformal abstention"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Duranjai V" }, { name = "Sampathkumar N" }]
+dependencies = [
+    "numpy>=1.24",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+hf = [
+    "torch>=2.1",
+    "transformers>=4.36",
+    "accelerate>=0.25",
+    "bitsandbytes>=0.41; platform_system != 'Darwin'",
+]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+chronorag = "chronorag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
